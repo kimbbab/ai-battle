@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>파이 대 시그마</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gasoek+One&family=IBM+Plex+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"/vendor/three.module.js"}}</script></head>
+<body class="lobby">
+<canvas id="stage" aria-label="3D 격투장"></canvas>
+
+<header id="hud">
+  <div class="side p0"><div class="who"><b>파이</b> <span id="n0"></span> <i id="w0"></i></div><div class="hp"><s></s><u></u></div><div class="meter"><u></u></div></div>
+  <div id="clock">60</div>
+  <div class="side p1"><div class="who"><i id="w1"></i> <span id="n1"></span> <b>시그마</b></div><div class="hp"><s></s><u></u></div><div class="meter"><u></u></div></div>
+</header>
+<div class="bubble p0" id="b0" hidden></div><div class="bubble p1" id="b1" hidden></div>
+<div id="fx"></div><div id="banner" role="status"></div>
+
+<div id="orders" aria-live="off"><div class="p0" id="o0"></div><div class="p1" id="o1"></div></div>
+<form id="talk" autocomplete="off">
+  <button type="button" id="mic" aria-pressed="false">마이크 켜기</button>
+  <input id="say" maxlength="100" enterkeyhint="send" aria-label="캐릭터에게 지시" placeholder="점프해서 발차기!">
+  <button id="send">지시</button>
+</form>
+<p id="tip"></p>
+
+<main id="lobby">
+  <h1>파이 대 시그마</h1>
+  <form id="enter">
+    <p>말로 시키면 캐릭터가 싸웁니다. 마이크를 켜고 빠르게 외치세요.</p>
+    <label>이름<input id="name" maxlength="10" required></label>
+    <label id="pwbox" hidden>팀 비밀번호<input id="pw" type="password"></label>
+    <div class="go"><button value="create">새 방 만들기</button><button value="solo" class="sub">혼자 연습하기</button></div>
+    <div class="join"><label>방 번호<input id="code" inputmode="numeric" maxlength="4"></label><button value="join" class="sub">방에 들어가기</button></div>
+    <p id="err" role="alert"></p>
+    <details><summary>통하는 말과 상성</summary>
+      <p>펀치, 발차기, 하단 차기, 어퍼컷, 잡아, 장풍, 필살기, 점프, 앉아, 막아, 피해, 앞으로, 뒤로. "펀치 세 번", "점프해서 발차기"처럼 이어 말해도 됩니다.</p>
+      <p>막기는 하단 차기와 잡기에 뚫립니다. 장풍은 뛰거나 앉아서 피합니다. 같은 기술만 반복하면 약해집니다. 기가 다 차면 필살기를 쓸 수 있습니다.</p></details>
+  </form>
+</main>
+<div id="wait" hidden><p>상대를 기다리는 중</p><strong id="bigcode"></strong><button id="copy">초대 링크 복사</button></div>
+<button id="again" hidden>한 판 더</button>
+<script type="module" src="main.js"></script></body></html>
